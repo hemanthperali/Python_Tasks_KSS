@@ -184,6 +184,40 @@ results['7. Gradient Boosting'] = accuracy_score(y_test, y_pred)
 
 
 # ============================================================
+# 8. AdaBoost Classifier
+# ============================================================
+# Combines multiple weak learners, giving more attention to
+# samples that were incorrectly classified in earlier rounds.
+from sklearn.ensemble import AdaBoostClassifier
+classifier = AdaBoostClassifier(random_state=0)
+print(classifier)
+
+classifier.fit(X_train, y_train)
+y_pred = classifier.predict(X_test)
+
+print('\n'+'-'*20+'Accuracy Score on the Test set'+'-'*20)
+print("{:.0%}".format(accuracy_score(y_test, y_pred)))
+results['8. AdaBoost'] = accuracy_score(y_test, y_pred)
+
+
+# ============================================================
+# 9. Extra Trees Classifier
+# ============================================================
+# Builds many highly randomized decision trees and combines
+# their predictions to improve generalization.
+from sklearn.ensemble import ExtraTreesClassifier
+classifier = ExtraTreesClassifier(random_state=0)
+print(classifier)
+
+classifier.fit(X_train, y_train)
+y_pred = classifier.predict(X_test)
+
+print('\n'+'-'*20+'Accuracy Score on the Test set'+'-'*20)
+print("{:.0%}".format(accuracy_score(y_test, y_pred)))
+results['9. Extra Trees'] = accuracy_score(y_test, y_pred)
+
+
+# ============================================================
 # Final comparison
 # ============================================================
 print('\n' + '='*13 + ' MODEL COMPARISON (Accuracy) ' + '='*13)
