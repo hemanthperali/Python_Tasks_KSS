@@ -1,0 +1,58 @@
+1. What is CRUD in FastAPI?
+
+Ans. CRUD stands for Create, Read, Update, and Delete. These are the four basic operations 
+     used to manage data in an application.
+
+2. Why do we use the POST method for inserting data?
+
+Ans. We use the POST method to send data to the server and create a new resource.
+
+3. Difference between PUT and PATCH.
+
+Ans. Both PUT and PATCH are used to update existing data, but they work differently.
+     PUT method is used to update the entire resource. It replaces the existing resource representation.
+     PATCH method is used to update only specific fields. It makes partial modifications.
+
+4. What is the path parameter?
+
+Ans. A path parameter is a variable placed directly inside a website or API's web address to point to one
+     exact item.
+
+5. What is the request body in FastAPI?
+
+Ans. The request body is the data sent by the client to the server, usually in JSON format.
+     It is commonly used when creating or updating records.
+
+6. Why do we use Pydantic models?
+
+Ans. Pydantic models are used in FastAPI for data validation, type checking, and data conversion.
+
+7. What status code is returned for successful deletion?
+
+Ans. The commonly used HTTP status code for successful deletion is 200 OK.
+
+8. How can we check whether a student exists before updating?
+
+Ans. We can check if a student exists or not before updating first we have to search for their ID inside
+     PUT method if the student exists we can update details otherwise it shows an '404 Not Found Error'.
+
+9. What happens if duplicate IDs are inserted?
+
+Ans. If duplicate IDs are inserted, the result depends on how the data is stored.
+
+- In a Python dictionary: The new value replaces the old value if the same key is used.
+- In a database with a primary key: The database rejects the duplicate ID and raises a uniqueness or integrity error.
+- In a list: Duplicate IDs can be stored unless we manually check for them.
+
+To prevent duplicates, we should check whether the ID already exists before inserting a new student.
+
+10. How does FastAPI automatically generate Swagger UI? 
+
+Ans. FastAPI automatically generates Swagger UI using the information provided in the API code, including:
+
+     - API routes and endpoints.
+     - HTTP methods (GET, POST, PUT, PATCH, DELETE).
+     - Path and query parameters.
+     - Request body models.
+     - Response information.
+     - Pydantic model validations.
