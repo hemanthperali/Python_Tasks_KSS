@@ -1,5 +1,5 @@
 # ============================================================
-# 📝 FastAPI TODO App (CRUD) - SQLite Database Version
+# FastAPI TODO App (CRUD) - SQLite Database Version
 # ============================================================
 
 from fastapi import FastAPI, HTTPException, Depends
@@ -9,12 +9,12 @@ from sqlalchemy.orm import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
 
 # ------------------------------------------------------------
-# 🚀 Create FastAPI App
+#  Create FastAPI App
 # ------------------------------------------------------------
 app = FastAPI()
 
 # ------------------------------------------------------------
-# 🗄️ Database Configuration
+# Database Configuration
 # ------------------------------------------------------------
 DATABASE_URL = "sqlite:///./todos.db"
 
@@ -27,7 +27,7 @@ SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
 
 # ------------------------------------------------------------
-# 🧱 Database Model (Table)
+#  Database Model (Table)
 # ------------------------------------------------------------
 class TodoDB(Base):
     __tablename__ = "todos"
@@ -40,7 +40,7 @@ class TodoDB(Base):
 Base.metadata.create_all(bind=engine)
 
 # ------------------------------------------------------------
-# 🧾 Pydantic Schema
+#  Pydantic Schema
 # ------------------------------------------------------------
 class Todo(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -50,7 +50,7 @@ class Todo(BaseModel):
     completed: bool = False
 
 # ------------------------------------------------------------
-# 🔌 Dependency (DB Session)
+#  Dependency (DB Session)
 # ------------------------------------------------------------
 def get_db():
     db = SessionLocal()
@@ -60,14 +60,14 @@ def get_db():
         db.close()
 
 # ------------------------------------------------------------
-# 🏠 Home Route
+#  Home Route
 # ------------------------------------------------------------
 @app.get("/")
 def home():
-    return {"message": "FastAPI TODO with SQLite DB 🚀"}
+    return {"message": "FastAPI TODO with SQLite DB "}
 
 # ------------------------------------------------------------
-# ✅ 1. CREATE TODO
+#  1. CREATE TODO
 # ------------------------------------------------------------
 @app.post("/todos")
 def create_todo(todo: Todo, db: Session = Depends(get_db)):
@@ -88,7 +88,7 @@ def create_todo(todo: Todo, db: Session = Depends(get_db)):
     return {"message": "Todo created", "data": new_todo}
 
 # ------------------------------------------------------------
-# ✅ 2. READ ALL TODOS
+#  2. READ ALL TODOS
 # ------------------------------------------------------------
 @app.get("/todos")
 def get_all_todos(db: Session = Depends(get_db)):
@@ -96,7 +96,7 @@ def get_all_todos(db: Session = Depends(get_db)):
     return {"count": len(todos), "data": todos}
 
 # ------------------------------------------------------------
-# ✅ 3. READ SINGLE TODO
+#  3. READ SINGLE TODO
 # ------------------------------------------------------------
 @app.get("/todos/{todo_id}")
 def get_todo(todo_id: int, db: Session = Depends(get_db)):
@@ -108,7 +108,7 @@ def get_todo(todo_id: int, db: Session = Depends(get_db)):
     return todo
 
 # ------------------------------------------------------------
-# ✅ 4. UPDATE TODO
+#  4. UPDATE TODO
 # ------------------------------------------------------------
 @app.put("/todos/{todo_id}")
 def update_todo(todo_id: int, updated: Todo, db: Session = Depends(get_db)):
@@ -126,7 +126,7 @@ def update_todo(todo_id: int, updated: Todo, db: Session = Depends(get_db)):
     return {"message": "Updated successfully", "data": todo}
 
 # ------------------------------------------------------------
-# ✅ 5. DELETE TODO
+#  5. DELETE TODO
 # ------------------------------------------------------------
 @app.delete("/todos/{todo_id}")
 def delete_todo(todo_id: int, db: Session = Depends(get_db)):
@@ -141,7 +141,7 @@ def delete_todo(todo_id: int, db: Session = Depends(get_db)):
     return {"message": "Deleted successfully"}
 
 # ------------------------------------------------------------
-# ▶️ Run Server
+#  Run Server
 # ------------------------------------------------------------
 if __name__ == "__main__":
     import uvicorn
