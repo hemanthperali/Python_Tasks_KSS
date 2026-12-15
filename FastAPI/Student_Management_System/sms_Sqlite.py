@@ -149,7 +149,7 @@ def delete_student(student_id: int, db: Session = Depends(get_db)):
     return {"message": "Deleted successfully"}
 
 # ------------------------------------------------------------
-# ▶ Run Server
+#  Run Server
 # ------------------------------------------------------------
 if __name__ == "__main__":
     import uvicorn
